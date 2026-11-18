@@ -5,7 +5,7 @@ public interface ParserConstants
     int START_SYMBOL = 38;
 
     int FIRST_NON_TERMINAL    = 38;
-    int FIRST_SEMANTIC_ACTION = 74;
+    int FIRST_SEMANTIC_ACTION = 76;
 
     int[][] PARSER_TABLE =
     {
@@ -22,7 +22,7 @@ public interface ParserConstants
         { -1, -1, 21, 21, 21, 21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
         { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 22, -1, -1, -1, 23, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
         { -1, -1, 24, 25, 26, 27, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
-        { -1, -1, 29, 29, 29, 29, -1, -1, -1, 29, -1, 29, 29, -1, -1, -1, -1, 29, 29, -1, 29, 29, 28, 29, -1, 29, -1, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29 },
+        { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 29, 28, -1, -1, 29, -1, -1, -1, -1, -1, -1, 29, -1, -1, -1, -1 },
         { -1, -1, 30, 30, 30, 30, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
         { -1, -1, 46, 46, 46, 46, 46, 46, 46, -1, 46, -1, -1, -1, -1, -1, 46, -1, -1, 46, -1, -1, -1, -1, 46, -1, -1, -1, 46, 46, -1, -1, -1, -1, -1, -1, -1 },
         { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
@@ -44,164 +44,174 @@ public interface ParserConstants
         { -1, -1, 62, 62, 62, 62, -1, -1, -1, 62, -1, 62, 62, -1, -1, -1, -1, 62, 62, -1, 62, 62, -1, 62, -1, 62, -1, 62, 63, 64, -1, -1, -1, 62, 62, 62, 62 },
         { -1, -1, 65, 65, 65, 65, 65, 65, 65, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 65, -1, -1, -1, 65, 65, -1, -1, -1, -1, -1, -1, -1 },
         { -1, -1, 66, 66, 66, 66, -1, -1, -1, 66, -1, 66, 66, -1, -1, -1, -1, 66, 66, -1, 66, 66, -1, 66, -1, 66, -1, 66, 66, 66, 67, 68, -1, 66, 66, 66, 66 },
-        { -1, -1, 69, 69, 69, 69, 70, 71, 72, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 73, -1, -1, -1, 74, 75, -1, -1, -1, -1, -1, -1, -1 }
+        { -1, -1, 73, 73, 73, 73, 74, 75, 76, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 77, -1, -1, -1, 78, 79, -1, -1, -1, -1, -1, -1, -1 },
+        { -1, -1, 69, 70, 71, 72, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
+        { -1, -1, 81, 81, 81, 81, -1, -1, -1, 81, -1, 81, 81, -1, -1, -1, -1, 81, 81, -1, 81, 81, 80, 81, -1, 81, -1, 81, 81, 81, 81, 81, -1, 81, 81, 81, 81 }
     };
 
     int[][] PRODUCTIONS = 
     {
-        { 16, 39, 27, 41, 28 },
-        { 40, 42 },
-        { 41 },
-        {  0 },
-        { 52 },
-        { 54 },
-        { 57 },
-        { 58 },
-        { 62 },
-        { 43 },
-        { 44 },
-        {  0 },
-        { 46, 45 },
-        { 22, 44 },
-        {  0 },
-        {  3, 47 },
-        {  4, 47 },
-        {  5, 47 },
-        {  6, 47 },
-        { 23,  7, 24 },
-        {  0 },
-        { 50, 49 },
-        { 22, 48 },
-        {  0 },
-        {  3, 51 },
-        {  4, 51 },
-        {  5, 51 },
-        {  6, 51 },
-        { 23, 53, 24 },
-        {  0 },
-        { 50, 33, 53 },
-        { 13, 25, 48, 26 },
-        { 19, 25, 55, 26 },
-        { 53, 56 },
-        { 22, 55 },
-        {  0 },
-        { 12, 25, 53, 26, 59 },
-        { 15, 27, 41, 28, 60 },
-        { 14, 27, 41, 28, 61 },
-        { 14, 27, 41, 28 },
-        {  0 },
-        { 15, 27, 41, 28 },
-        {  0 },
-        { 21, 25, 53, 26, 63 },
-        { 15, 27, 41, 28 },
-        { 14, 27, 41, 28 },
-        { 65, 64 },
-        {  0 },
-        { 10, 65, 64 },
-        { 18, 65, 64 },
-        { 66 },
-        { 20 },
-        { 11 },
-        { 17, 65 },
-        { 69, 67 },
-        {  0 },
-        { 68, 69 },
-        { 34 },
-        { 35 },
-        { 36 },
-        { 37 },
-        { 71, 70 },
-        {  0 },
-        { 29, 71, 70 },
-        { 30, 71, 70 },
-        { 73, 72 },
-        {  0 },
-        { 31, 73, 72 },
-        { 32, 73, 72 },
-        { 50 },
-        {  7 },
-        {  8 },
-        {  9 },
-        { 25, 53, 26 },
-        { 29, 73 },
-        { 30, 73 }
+        {  16, 177,  39,  27,  41,  28, 178 },
+        {  40,  42 },
+        {  41 },
+        {   0 },
+        {  52 },
+        {  54 },
+        {  57 },
+        {  58 },
+        {  62 },
+        {  43 },
+        {  44 },
+        {   0 },
+        {  46,  45 },
+        {  22,  44 },
+        {   0 },
+        {   3, 179,  47 },
+        {   4, 179,  47 },
+        {   5, 179,  47 },
+        {   6, 179,  47 },
+        {  23,   7, 181,  24 },
+        { 180 },
+        {  50, 184,  49 },
+        {  22,  48 },
+        {   0 },
+        {   3, 179,  51 },
+        {   4, 179,  51 },
+        {   5, 179,  51 },
+        {   6, 179,  51 },
+        { 183,  23,  53,  24, 210 },
+        {   0 },
+        {  50,  33,  53, 182 },
+        {  13,  25,  48,  26 },
+        {  19,  25,  55,  26 },
+        {  53, 185,  56 },
+        {  22,  55 },
+        {   0 },
+        {  12,  25,  53,  26,  59 },
+        {  15, 186,  27,  41,  28,  60, 187 },
+        {  14, 186,  27,  41,  28,  61, 187 },
+        {  14, 188,  27,  41,  28 },
+        {   0 },
+        {  15, 188,  27,  41,  28 },
+        {   0 },
+        { 189,  21,  25,  53,  26,  63 },
+        {  15, 190,  27,  41,  28, 191 },
+        {  14, 190,  27,  41,  28, 191 },
+        {  65,  64 },
+        {   0 },
+        {  10,  65, 192,  64 },
+        {  18,  65, 193,  64 },
+        {  66 },
+        {  20, 194 },
+        {  11, 195 },
+        {  17,  65, 196 },
+        {  69,  67 },
+        {   0 },
+        {  68, 197,  69, 198 },
+        {  34 },
+        {  35 },
+        {  36 },
+        {  37 },
+        {  71,  70 },
+        {   0 },
+        {  29,  71, 199,  70 },
+        {  30,  71, 200,  70 },
+        {  73,  72 },
+        {   0 },
+        {  31,  73, 201,  72 },
+        {  32,  73, 202,  72 },
+        {   3 },
+        {   4 },
+        {   5 },
+        {   6 },
+        {  74, 203,  75 },
+        {   7, 204 },
+        {   8, 205 },
+        {   9, 206 },
+        {  25,  53,  26 },
+        {  29,  73, 207 },
+        {  30,  73, 208 },
+        {  23,  53,  24, 209 },
+        {   0 }
     };
 
     String[] PARSER_ERROR =
-            {
-                    "",
-                    "EOF", // Era esperado fim de programa
-                    "palavra reservada", // Era esperado Palavra_reservada
-                    "identificador", // Era esperado Identificador_de_int
-                    "identificador", // Era esperado Identificador_de_float
-                    "identificador", // Era esperado Identificador_de_stirng
-                    "identificador", // Era esperado Identificador_de_bool
-                    "constante_int", // Era esperado constante_int
-                    "constante_float", // Era esperado constante_float
-                    "constante_string", // Era esperado constante_string
-                    "and", // Era esperado and
-                    "false", // Era esperado false
-                    "if", // Era esperado if
-                    "in", // Era esperado in
-                    "isFalseDo", // Era esperado isFalseDo
-                    "isTrueDo", // Era esperado isTrueDo
-                    "module", // Era esperado module
-                    "not", // Era esperado not
-                    "or", // Era esperado or
-                    "out", // Era esperado out
-                    "true", // Era esperado true
-                    "while", // Era esperado while
-                    ",", // Era esperado ","
-                    "[", // Era esperado "["
-                    "]", // Era esperado "]"
-                    "(", // Era esperado "("
-                    ")", // Era esperado ")"
-                    "{", // Era esperado "{"
-                    "}", // Era esperado "}"
-                    "+", // Era esperado "+"
-                    "-", // Era esperado "-"
-                    "*", // Era esperado "*"
-                    "/", // Era esperado "/"
-                    "<-", // Era esperado "<-"
-                    "=", // Era esperado "="
-                    "<>", // Era esperado "<>"
-                    "<", // Era esperado "<"
-                    ">", // Era esperado ">"
-                    "module", // <forma_geral> inválido
-                    "identificador {", // <declaracao_variaveis> inválido
-                    "identificador if in out while", // <comando> inválido
-                    "identificador if in out while", // <lista_comandos> inválido
-                    "identificador if in out while }", // <lista_comandos1> inválido
-                    "identificador {", // <lista_variaveis> inválido
-                    "identificador", // <lista_identificadores_array> inválido
-                    ", {", // <lista_identificadores_array1> inválido
-                    "identificador", // <identificador_array> inválido
-                    ", [ {", // <identificador_colchetes_int> inválido
-                    "identificador", // <lista_identificadores_expressao> inválido
-                    ", )", // <lista_identificadores_expressao1> inválido
-                    "identificador", // <identificador_expressao> inválido
-                    "expressao", // <identificador_colchetes_expressao> inválido
-                    "identificador", // <comando_atribuicao> inválido
-                    "expressao", // <expressao> inválido
-                    "in", // <comando_entrada_dados> inválido
-                    "expressao", // <lista_expressoes> inválido
-                    ", )", // <lista_expressoes1> inválido
-                    "out", // <comando_saida_dados> inválido
-                    "if", // <comando_selecao> inválido
-                    "isFalseDo isTrueDo", // <comando_selecao1> inválido
-                    "identificador if in isFalseDo out while }", // <isFalseDo_opcional> inválido
-                    "identificador if in isTrueDo out while }", // <isTrueDo_opcional> inválido
-                    "while", // <comando_repeticao> inválido
-                    "isFalseDo isTrueDo", // <comando_repeticao1> inválido
-                    "expressao", // <expressao_> inválido
-                    "expressao", // <termo_logico> inválido
-                    "expressao", // <relacional> inválido
-                    "expressao", // <relacional_> inválido
-                    "= <> < >", // <operador_relacional> inválido
-                    "expressao", // <aritmetica> inválido
-                    "expressao", // <aritmetica_> inválido
-                    "expressao", // <termo_aritmetico> inválido
-                    "expressao", // <termo_aritmetico_> inválido
-                    "expressao" // <fator> inválido
-            };
+    {
+        "",
+        "Era esperado fim de programa",
+        "Era esperado Palavra_reservada",
+        "Era esperado Identificador_de_int",
+        "Era esperado Identificador_de_float",
+        "Era esperado Identificador_de_stirng",
+        "Era esperado Identificador_de_bool",
+        "Era esperado constante_int",
+        "Era esperado constante_float",
+        "Era esperado constante_string",
+        "Era esperado and",
+        "Era esperado false",
+        "Era esperado if",
+        "Era esperado in",
+        "Era esperado isFalseDo",
+        "Era esperado isTrueDo",
+        "Era esperado module",
+        "Era esperado not",
+        "Era esperado or",
+        "Era esperado out",
+        "Era esperado true",
+        "Era esperado while",
+        "Era esperado \",\"",
+        "Era esperado \"[\"",
+        "Era esperado \"]\"",
+        "Era esperado \"(\"",
+        "Era esperado \")\"",
+        "Era esperado \"{\"",
+        "Era esperado \"}\"",
+        "Era esperado \"+\"",
+        "Era esperado \"-\"",
+        "Era esperado \"*\"",
+        "Era esperado \"/\"",
+        "Era esperado \"<-\"",
+        "Era esperado \"=\"",
+        "Era esperado \"<>\"",
+        "Era esperado \"<\"",
+        "Era esperado \">\"",
+        "<forma_geral> inválido",
+        "<declaracao_variaveis> inválido",
+        "<comando> inválido",
+        "<lista_comandos> inválido",
+        "<lista_comandos1> inválido",
+        "<lista_variaveis> inválido",
+        "<lista_identificadores_array> inválido",
+        "<lista_identificadores_array1> inválido",
+        "<identificador_array> inválido",
+        "<identificador_colchetes_int> inválido",
+        "<lista_identificadores_expressao> inválido",
+        "<lista_identificadores_expressao1> inválido",
+        "<identificador_expressao> inválido",
+        "<identificador_colchetes_expressao> inválido",
+        "<comando_atribuicao> inválido",
+        "<expressao> inválido",
+        "<comando_entrada_dados> inválido",
+        "<lista_expressoes> inválido",
+        "<lista_expressoes1> inválido",
+        "<comando_saida_dados> inválido",
+        "<comando_selecao> inválido",
+        "<comando_selecao1> inválido",
+        "<isFalseDo_opcional> inválido",
+        "<isTrueDo_opcional> inválido",
+        "<comando_repeticao> inválido",
+        "<comando_repeticao1> inválido",
+        "<expressao_> inválido",
+        "<termo_logico> inválido",
+        "<relacional> inválido",
+        "<relacional_> inválido",
+        "<operador_relacional> inválido",
+        "<aritmetica> inválido",
+        "<aritmetica_> inválido",
+        "<termo_aritmetico> inválido",
+        "<termo_aritmetico_> inválido",
+        "<fator> inválido",
+        "<identificador_fator> inválido",
+        "<vetor> inválido"
+    };
 }

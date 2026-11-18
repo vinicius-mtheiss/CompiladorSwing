@@ -4,6 +4,9 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Optional;
 
 import javax.swing.AbstractAction;
@@ -152,49 +155,72 @@ public class EditorController {
     }
 
     private void compilar() {
+        // só compila arquivos já salvos (o .il vai na mesma pasta do fonte)
+        if (!documentState.hasAssociatedFile()) {
+            exibirErro("salve o arquivo antes de compilar");
+            return;
+        }
+
         Lexico lexico = new Lexico();
         Sintatico sintatico = new Sintatico();
         Semantico semantico = new Semantico();
         String texto = editorPanel.getText();
-        lexico.setInput(new java.io.StringReader(texto));
+        lexico.setInput(texto);
 
         try
         {
+            // as ações semânticas são executadas pelo parse, via Semantico.executeAction(action, token)
             sintatico.parse(lexico, semantico);
+
+            gerarArquivoIL(semantico.getCodigoObjeto());
+
             messagePanel.clearMessages();
             messagePanel.setMessage("programa compilado com sucesso");
         }
         catch (LexicalError e)
         {
             int linha = calcularLinha(texto, e.getPosition());
-            messagePanel.clearMessages();
-            messagePanel.setMessage("linha " + linha + ": erro léxico");
+            exibirErro("linha " + linha + ": erro léxico");
         }
         catch (SyntaticError e)
         {
             int linha = calcularLinha(texto, e.getPosition());
             Token t = encontrarToken(texto, e.getPosition());
 
-            messagePanel.clearMessages();
             if (t != null && t.getId() == 2)
             {
-                messagePanel.setMessage("linha " + linha + ": erro léxico");
+                exibirErro("linha " + linha + ": erro léxico");
             }
             else
             {
-                messagePanel.setMessage("linha " + linha + ": encontrado " + descreverEncontrado(t) + " esperado " + e.getMessage());
+                exibirErro("linha " + linha + ": encontrado " + descreverEncontrado(t) + " esperado " + e.getMessage());
             }
         }
         catch (SemanticError e)
         {
-            messagePanel.clearMessages();
-            messagePanel.setMessage("erro semântico: " + e.getMessage());
+            int linha = calcularLinha(texto, Math.max(e.getPosition(), 0));
+            exibirErro("linha " + linha + ": " + e.getMessage());
         }
+        catch (IOException e)
+        {
+            exibirErro("não foi possível gerar o arquivo .il");
+        }
+    }
+
+    private void gerarArquivoIL(String codigoObjeto) throws IOException {
+        File fonte = documentState.getCurrentFile();
+        String nome = fonte.getName();
+        int ponto = nome.lastIndexOf('.');
+        String base = (ponto > 0) ? nome.substring(0, ponto) : nome;
+
+        // teste01.txt -> teste01.il, na mesma pasta do fonte
+        Path destino = fonte.toPath().resolveSibling(base + ".il");
+        Files.writeString(destino, codigoObjeto, StandardCharsets.UTF_8);
     }
 
     private Token encontrarToken(String texto, int posicao) {
         Lexico lexico = new Lexico();
-        lexico.setInput(new java.io.StringReader(texto));
+        lexico.setInput(texto);
         try
         {
             Token t;
