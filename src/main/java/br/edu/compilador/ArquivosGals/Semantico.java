@@ -119,7 +119,7 @@ public class Semantico implements Constants {
 
         codigoObjeto.append(".assembly extern mscorlib {}\n");
         codigoObjeto.append(".assembly _codigo_objeto{}\n");
-        codigoObjeto.append(".module _codigo_objeto.exe\n\n");
+        codigoObjeto.append(".module _codigo_objeto.exe\n");
         codigoObjeto.append(".class public _codigo_objeto{\n");
         codigoObjeto.append(".method static public void _principal(){\n");
         codigoObjeto.append(".entrypoint\n");
@@ -160,14 +160,14 @@ public class Semantico implements Constants {
         Simbolo simbolo = new Simbolo(nome, tipo, tamanho, proximoLocal++);
         tabelaSimbolos.put(nome, simbolo);
 
-        String tipoIL = simbolo.tipoIL();
-        declaracoesLocais.append("[").append(simbolo.indiceLocal).append("] ")
-                .append(tipoIL).append(" V_").append(nome).append(",\n");
+        // Formato do enunciado: .locals(<tipo> identificador, <tipo> identificador, ...)
+        declaracoesLocais.append(simbolo.tipoIL()).append(" ")
+                .append(nome).append(", ");
 
         if (simbolo.ehVetor()) {
             corpo.append("ldc.i4 ").append(tamanho).append("\n");
             corpo.append("newarr ").append(tipoElementoIL(tipo)).append("\n");
-            corpo.append("stloc ").append(simbolo.indiceLocal).append("\n");
+            corpo.append(instrucaoArmazenar(simbolo));
         }
     }
 
@@ -181,11 +181,11 @@ public class Semantico implements Constants {
     }
 
     private String instrucaoCarregar(Simbolo s) {
-        return "ldloc " + s.indiceLocal + "\n";
+        return "ldloc " + s.nome + "\n";
     }
 
     private String instrucaoArmazenar(Simbolo s) {
-        return "stloc " + s.indiceLocal + "\n";
+        return "stloc " + s.nome + "\n";
     }
 
     private void emitirConversaoParaFloatSeInt(String tipo) {
@@ -557,13 +557,11 @@ public class Semantico implements Constants {
         StringBuilder resultado = new StringBuilder();
         resultado.append(codigoObjeto);
         if (proximoLocal > 0) {
-            resultado.append(".locals init (\n");
             String locais = declaracoesLocais.toString();
-            if (locais.endsWith(",\n")) {
-                locais = locais.substring(0, locais.length() - 2) + "\n";
+            if (locais.endsWith(", ")) {
+                locais = locais.substring(0, locais.length() - 2);
             }
-            resultado.append(locais);
-            resultado.append(")\n");
+            resultado.append(".locals(").append(locais).append(")\n");
         }
         resultado.append(corpo);
         resultado.append("}\n");
