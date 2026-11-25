@@ -19,6 +19,7 @@ public class Semantico implements Constants {
         final String tipoFonte;
         final int tamanho;       // 0 = escalar; > 0 = vetor
         final int indiceLocal;
+        boolean usado = false;
 
         Simbolo(String nome, String tipoFonte, int tamanho, int indiceLocal) {
             this.nome = nome;
@@ -53,14 +54,17 @@ public class Semantico implements Constants {
     private final Stack<Boolean> selecaoComAlternativa = new Stack<>();
     private final Map<String, Simbolo> tabelaSimbolos = new LinkedHashMap<>();
 
+    private final Stack<String> pilhaIdentificadoresVetor = new Stack<>();
+
     private String identificador = "";
+    private int posicaoAtual = 0;
     private String operadorRelacional = "";
     private String indiceVetorTemporario = null;
     private int proximoLocal = 0;
     private int proximoRotulo = 0;
 
     public void executeAction(int action, Token token) throws SemanticError {
-        System.out.println("Acao #" + action + ", Token: " + token);
+        posicaoAtual = (token != null) ? token.getPosition() : 0;
 
         switch (action) {
             case 101: acao101(); break;
@@ -90,7 +94,7 @@ public class Semantico implements Constants {
             case 124: acao124(); break;
             case 125: acao125(); break;
             case 126: acao126(); break;
-            case 127: acao127(); break;
+            case 127: acao127(token); break;
             case 128: acao128(token); break;
             case 129: acao129(token); break;
             case 130: acao130(token); break;
@@ -100,7 +104,7 @@ public class Semantico implements Constants {
             case 134: acao134(); break;
 
             default:
-                throw new SemanticError("Acao semantica nao implementada: " + action);
+                break;
         }
     }
 
@@ -121,7 +125,13 @@ public class Semantico implements Constants {
         codigoObjeto.append(".entrypoint\n");
     }
 
-    private void acao102() {
+
+    private void acao102() throws SemanticError {
+        for (Simbolo sim : tabelaSimbolos.values()) {
+            if (!sim.usado) {
+                throw new SemanticError(sim.nome + " identificador declarado, n\u00e3o utilizado", posicaoAtual);
+            }
+        }
         corpo.append("ret\n");
     }
 
@@ -141,11 +151,8 @@ public class Semantico implements Constants {
     }
 
     private Simbolo obterSimboloAtual() throws SemanticError {
-        Simbolo simbolo = tabelaSimbolos.get(identificador);
-        if (simbolo == null) {
-            throw new SemanticError("Identificador nao declarado: " + identificador);
-        }
-        return simbolo;
+        // O esquema garante que o identificador foi declarado.
+        return tabelaSimbolos.get(identificador);
     }
 
     private void declarar(String nome, int tamanho) {
@@ -242,6 +249,7 @@ public class Semantico implements Constants {
     private void acao106() throws SemanticError {
         String tipoExpressao = pilhaTipos.pop();
         Simbolo s = obterSimboloAtual();
+        s.usado = true;
 
         emitirConversaoParaIntSeInt(tipoExpressao);
         if (s.ehVetor()) {
@@ -256,20 +264,17 @@ public class Semantico implements Constants {
     // #107: antes de analisar o indice de um vetor no lado esquerdo
     private void acao107() throws SemanticError {
         Simbolo s = obterSimboloAtual();
-        if (!s.ehVetor()) {
-            throw new SemanticError("A variavel " + identificador + " nao e um vetor.");
-        }
         corpo.append(instrucaoCarregar(s));
     }
 
     // #108: comando de entrada (in)
     private void acao108() throws SemanticError {
         Simbolo s = obterSimboloAtual();
+        s.usado = true;
 
         corpo.append("call string [mscorlib]System.Console::ReadLine()\n");
         if ("int64".equals(s.tipoFonte)) {
-            corpo.append("call float64 [mscorlib]System.Double::Parse(string)\n");
-            corpo.append("conv.i8\n");
+            corpo.append("call int64 [mscorlib]System.Int64::Parse(string)\n");
         } else if ("float64".equals(s.tipoFonte)) {
             corpo.append("call float64 [mscorlib]System.Double::Parse(string)\n");
         } else if ("bool".equals(s.tipoFonte)) {
@@ -382,9 +387,14 @@ public class Semantico implements Constants {
         corpo.append("and\n");
     }
 
-    private void acao117() {
-        pilhaTipos.pop();
-        pilhaTipos.pop();
+    // #117: operador logico or. Verificacao semantica 02: os dois operandos
+    // devem ser bool; caso contrario, encerra com erro semantico.
+    private void acao117() throws SemanticError {
+        String tipo2 = pilhaTipos.pop();
+        String tipo1 = pilhaTipos.pop();
+        if (!"bool".equals(tipo1) || !"bool".equals(tipo2)) {
+            throw new SemanticError("tipos incompat\u00edveis em operador l\u00f3gico or", posicaoAtual);
+        }
         pilhaTipos.push("bool");
         corpo.append("or\n");
     }
@@ -424,6 +434,12 @@ public class Semantico implements Constants {
             corpo.append("ldc.i4.0\n");
             if ("<".equals(operadorRelacional)) corpo.append("clt\n");
             else corpo.append("cgt\n");
+        } else if ("string".equals(tipo1) && "string".equals(tipo2)) {
+            corpo.append("call bool [mscorlib]System.String::op_Equality(string, string)\n");
+            if ("<>".equals(operadorRelacional)) {
+                corpo.append("ldc.i4.0\n");
+                corpo.append("ceq\n");
+            }
         } else {
             emitirComparacao(operadorRelacional);
         }
@@ -463,12 +479,14 @@ public class Semantico implements Constants {
     }
 
     // #127: carrega identificador em expressao
-    private void acao127() throws SemanticError {
-        Simbolo s = obterSimboloAtual();
+    // O identificador vem do token (previousToken), pois #103 nao ocorre em <fator>.
+    private void acao127(Token token) throws SemanticError {
+        Simbolo s = tabelaSimbolos.get(token.getLexeme());
         pilhaTipos.push(s.tipoFonte);
 
         if (s.ehVetor()) {
-            // A leitura do vetor e concluida em #133.
+            // A leitura do vetor e concluida em #133 (pilha trata vetores aninhados).
+            pilhaIdentificadoresVetor.push(s.nome);
             corpo.append(instrucaoCarregar(s));
         } else {
             corpo.append(instrucaoCarregar(s));
@@ -515,10 +533,8 @@ public class Semantico implements Constants {
 
     // #133: final da leitura de um elemento de vetor em expressao
     private void acao133() throws SemanticError {
-        Simbolo s = obterSimboloAtual();
-        if (!s.ehVetor()) {
-            throw new SemanticError("A variavel " + identificador + " nao e um vetor.");
-        }
+        Simbolo s = tabelaSimbolos.get(pilhaIdentificadoresVetor.pop());
+        pilhaTipos.pop(); // tipo da expressao do indice; o tipo do vetor ja esta na pilha
         // A pilha IL contem: array, indice. O indice e convertido para int32.
         corpo.append("conv.i4\n");
         corpo.append("ldelem ").append(tipoElementoIL(s.tipoFonte)).append("\n");
@@ -528,6 +544,7 @@ public class Semantico implements Constants {
     // #134: final do indice no lado esquerdo de atribuicao/entrada.
     // O array ja foi carregado por #107; a expressao do indice esta no topo.
     private void acao134() {
+        pilhaTipos.pop(); // tipo da expressao do indice
         corpo.append("conv.i4\n");
         indiceVetorTemporario = identificador;
     }

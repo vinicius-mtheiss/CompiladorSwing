@@ -193,7 +193,7 @@ public class EditorController {
             }
             else
             {
-                exibirErro("linha " + linha + ": encontrado " + descreverEncontrado(t) + " esperado " + e.getMessage());
+                exibirErro("linha " + linha + ": encontrado " + descreverEncontrado(t) + ", erro sintático");
             }
         }
         catch (SemanticError e)
